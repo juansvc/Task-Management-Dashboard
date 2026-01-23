@@ -130,7 +130,14 @@ export function TaskFormDialog({ open, onOpenChange, task }: TaskFormDialogProps
             <Input
               id="title"
               value={title}
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(e) => {
+                const newValue = e.target.value
+                setTitle(newValue)
+                // Clear error when user types valid input
+                if (newValue.trim().length >= 3) {
+                  setErrors((prev) => ({ ...prev, title: undefined }))
+                }
+              }}
               onBlur={() => handleBlur('title')}
               placeholder="Enter task title..."
               disabled={isPending}
@@ -150,7 +157,10 @@ export function TaskFormDialog({ open, onOpenChange, task }: TaskFormDialogProps
               value={userId}
               onValueChange={(value) => {
                 setUserId(value)
-                setTouched((prev) => ({ ...prev, userId: true }))
+                // Clear error when user selects a value
+                if (value) {
+                  setErrors((prev) => ({ ...prev, userId: undefined }))
+                }
               }}
               disabled={isPending}
             >
