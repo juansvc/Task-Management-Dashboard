@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { Header } from '@/components/layout'
+import { Header, DemoCrashButton } from '@/components/layout'
 import { TaskFilters } from '@/components/filters'
 import { TaskStats } from '@/components/stats'
 import { TaskList } from '@/components/tasks'
@@ -27,6 +27,7 @@ function App() {
           </div>
           <TaskList />
         </main>
+        <DemoCrashButton />
       </div>
     </QueryClientProvider>
   )
