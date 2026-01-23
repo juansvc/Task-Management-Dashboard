@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { TaskFormDialog } from '@/components/tasks'
+import { ThemeToggle } from './theme-toggle'
 
 export function Header() {
   const [isCreateOpen, setIsCreateOpen] = useState(false)
@@ -16,10 +17,13 @@ export function Header() {
           </p>
         </div>
 
-        <Button onClick={() => setIsCreateOpen(true)}>
-          <Plus className="mr-2 h-4 w-4" />
-          New Task
-        </Button>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+          <Button onClick={() => setIsCreateOpen(true)}>
+            <Plus className="mr-2 h-4 w-4" />
+            New Task
+          </Button>
+        </div>
       </div>
 
       <TaskFormDialog
