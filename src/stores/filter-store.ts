@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { useShallow } from 'zustand/react/shallow'
 
 type StatusFilter = 'all' | 'completed' | 'pending'
 
@@ -31,8 +32,10 @@ export const useFilterStore = create<FilterStore>((set) => ({
 export const useUserId = () => useFilterStore((state) => state.userId)
 export const useStatus = () => useFilterStore((state) => state.status)
 export const useFilterActions = () =>
-  useFilterStore((state) => ({
-    setUserId: state.setUserId,
-    setStatus: state.setStatus,
-    resetFilters: state.resetFilters,
-  }))
+  useFilterStore(
+    useShallow((state) => ({
+      setUserId: state.setUserId,
+      setStatus: state.setStatus,
+      resetFilters: state.resetFilters,
+    }))
+  )
