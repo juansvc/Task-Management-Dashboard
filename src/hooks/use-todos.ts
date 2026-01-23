@@ -27,8 +27,11 @@ export function useCreateTodo() {
 
   return useMutation({
     mutationFn: api.todos.create,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: todoKeys.all })
+    onSuccess: (newTodo) => {
+      // Add new todo to cache (JSONPlaceholder doesn't persist, so we manage locally)
+      queryClient.setQueryData<Todo[]>(todoKeys.all, (old) => 
+        old ? [newTodo, ...old] : [newTodo]
+      )
       toast.success('Task created successfully')
     },
     onError: () => {
@@ -60,9 +63,6 @@ export function useUpdateTodo() {
       }
       toast.error('Failed to update task')
     },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: todoKeys.all })
-    },
     onSuccess: () => {
       toast.success('Task updated successfully')
     },
@@ -89,9 +89,6 @@ export function useDeleteTodo() {
         queryClient.setQueryData(todoKeys.all, context.previousTodos)
       }
       toast.error('Failed to delete task')
-    },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: todoKeys.all })
     },
     onSuccess: () => {
       toast.success('Task deleted successfully')
@@ -122,9 +119,6 @@ export function useToggleTodoStatus() {
         queryClient.setQueryData(todoKeys.all, context.previousTodos)
       }
       toast.error('Failed to update task status')
-    },
-    onSettled: () => {
-      queryClient.invalidateQueries({ queryKey: todoKeys.all })
     },
   })
 }
